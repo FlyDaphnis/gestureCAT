@@ -1,18 +1,9 @@
-node_modules/
-node_modules.incomplete*/
-dist/
-.superpowers/
-*.log
-.DS_Store
 __pycache__/
-*.pyc
+*.py[cod]
+.DS_Store
+*.log
+.venv/
+venv/
+dist/
+build/
 docs/.walk-study.*/
-
-# Third-party assets are downloaded by each user (see README) — not redistributed.
-assets/cats/*
-assets/sounds/*
-!assets/cats/.gitkeep
-!assets/sounds/.gitkeep
-
-# Windows convenience launcher (contains a machine-specific path)
-Start DesktopCat.vbs

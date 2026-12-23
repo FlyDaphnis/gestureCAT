@@ -1,199 +1,131 @@
-# 🐾 DeskCat
+# 🐾 GestureCat · macOS 隔空手势像素桌宠
 
-A cute, free-roaming desktop pet cat for **Windows & macOS**. It wanders your
-desktop, naps, plays, gets hungry, and reacts to you — pet it, drag it, feed it.
-Built with Electron; the desktop stays fully usable (the cat is click-through
-everywhere except on its own body).
+一只原生运行在 **macOS** 桌面上的程序化像素小猫：支持**原版黑猫 / 黑白奶牛猫**切换、**1×–3× 自由缩放**，以及**纯本地摄像头隔空手势交互**——伸出食指就能让它凑过来闻手指、主动蹭手冒爱心、抬爪露肉垫击掌、隔空拎起晃荡，或者用食指当逗猫棒。
+
+> 全程使用 Python + PyObjC（`AppKit` / `Quartz`）程序化绘制与动画，不依赖 Electron，不需要辅助功能权限。摄像头识别完全在本地运行，不联网、不上传画面，也不会抢占或移动系统鼠标。
 
 <p align="center">
-  <img src="docs/demo.gif" alt="DeskCat — a cat wandering the desktop" width="600">
+  <img src="docs/gesturecat-tuxedo.gif" alt="GestureCat 黑猫与黑白奶牛猫互动演示" width="720">
 </p>
-
-## 🎬 Demo (full video)
-
-<video src="https://github.com/coglabss/deskcat/raw/main/docs/demo.mp4" controls muted loop width="640">
-  Your browser can't play this video —
-  <a href="https://github.com/coglabss/deskcat/raw/main/docs/demo.mp4">download / view the demo here</a>.
-</video>
-
-## ⬇️ Download for Windows (no setup, no coding)
-
-Just want the cat? Grab the ready-to-run build — **art and sounds are baked in**:
-
-1. Go to the **[Releases page](https://github.com/coglabss/deskcat/releases/latest)**.
-2. Download **`DeskCat-Windows-x64.zip`**.
-3. Right-click the zip → **Extract All…**
-4. Open the extracted folder and double-click **`DeskCat.exe`**. 🐈‍⬛
-
-That's it — the cat starts wandering. Quit/feed/sleep from its **tray icon**
-(bottom-right of the taskbar; click `^` to show hidden icons).
-
-> First launch, Windows SmartScreen may show "Windows protected your PC" because
-> the app isn't code-signed. Click **More info → Run anyway** (it's the build
-> from this repo). To start the cat automatically at login: tray → *Start with system*.
-
-_On macOS or want to tinker with the code? Use the [Quick start](#-quick-start) below._
-
-## ✨ Features
-
-- Free-roaming cat that walks, sits, naps, and plays on top of your desktop
-- Moods that drift over time: **hungry, sleepy, tired, playful, content**
-- Real cat sounds tied to mood + interaction (with anti-spam cooldowns)
-- Interactions: **click to pet** (❤️), **double-click to play** (🧶), **drag** to move
-- System-tray menu: **Feed** 🍖, **Sleep** 💤, **Play**, **Mute**, **Start with system**, **Quit**
-- Cute floating effects: hearts when petted, food when fed, Zzz while asleep
-- Transparent, always-on-top, click-through overlay — doesn't block your work
-- Launches at login (optional)
-
-## 🚀 Quick start
-
-**Prerequisites:** [Node.js 18+](https://nodejs.org) and [Git](https://git-scm.com).
-
-```bash
-git clone https://github.com/coglabss/deskcat.git
-cd deskcat
-npm install
-npm start
-```
-
-The cat appears immediately. Until you add art (next section) it shows a small
-**orange placeholder block** and stays silent — that's expected, not a bug.
-
-## 🎨 Add the art & sounds (one-time)
-
-Until you add art, the app shows an orange placeholder block and stays silent —
-that's normal. There are two ways to get the real cat. **Option A is the fastest.**
-
-### ✅ Option A — Use the bundled asset packs (recommended)
-
-This repo ships ready-to-use zips in [`bundled-assets/`](bundled-assets). Just
-unzip each one into the matching folder:
-
-1. **`bundled-assets/cat-art.zip` → `assets/cats/`**
-   It contains `cat.png`. Extract it so the file lands at `assets/cats/cat.png`.
-2. **`bundled-assets/cat-sounds.zip` → `assets/sounds/`**
-   It contains the 6 sound files. Extract them so they land directly in
-   `assets/sounds/` (e.g. `assets/sounds/meow.mp3`).
-
-**How to unzip:**
-
-- **Windows (PowerShell)** — from the project folder:
-  ```powershell
-  Expand-Archive -Force bundled-assets\cat-art.zip    assets\cats
-  Expand-Archive -Force bundled-assets\cat-sounds.zip assets\sounds
-  ```
-  (Or right-click each zip → **Extract All…** → choose the matching `assets\…` folder.)
-
-- **macOS / Linux** — from the project folder:
-  ```bash
-  unzip -o bundled-assets/cat-art.zip    -d assets/cats
-  unzip -o bundled-assets/cat-sounds.zip -d assets/sounds
-  ```
-
-Then run `npm start` again — your cat comes to life. ✅
-
-> Asset credits & licenses: see [`bundled-assets/CREDITS.txt`](bundled-assets/CREDITS.txt).
-> The bundled sprite is from the "Cat Pack" by **octopusinkus**; the sounds are
-> CC0 / royalty-free. These assets belong to their creators — the MIT license
-> covers the **code** only.
-
-### 🔄 Option B — Bring your own assets
-
-Prefer a different cat or sounds? Drop your own files in using these names:
-
-- **Sprite:** `assets/cats/cat.png` — the default mapping in
-  `src/renderer/sprite-config.js` expects a **12×9 grid of 32×32 frames** (the
-  octopusinkus Cat Pack layout). For a different sheet, adjust the `row`/`col`/
-  `frames` values there.
-- **Sounds:** in `assets/sounds/`, named `meow.mp3`, `beg.mp3`, `purr.mp3`,
-  `snore.mp3`, `chirp.mp3`, `grumpy.mp3`.
-
-| Sound file | When it plays |
-|------------|---------------|
-| `meow.mp3`  | occasional ambient meow |
-| `beg.mp3`   | hungry (begging for food) |
-| `purr.mp3`  | when you pet it |
-| `snore.mp3` | while sleeping |
-| `chirp.mp3` | eating / playing |
-| `grumpy.mp3`| petted while sleepy/tired |
-
-Missing files simply fall back to the placeholder / silence — the app never
-crashes over a missing asset.
-
-## 🎮 Controls
-
-| Action | Result |
-|--------|--------|
-| Single-click the cat | pet it (purr + ❤️) |
-| Double-click the cat | play (yarn 🧶) |
-| Click & drag | move the cat |
-| **Right-click the tray icon** | Feed 🍖 · Sleep 💤 · Play · Mute · Start with system · Quit |
-
-The tray icon lives in the notification area (Windows: bottom-right by the
-clock — click the `^` to show hidden icons; macOS: the menu bar, top-right).
-
-## 📦 Build a standalone app
-
-```bash
-npm run dist
-```
-
-Builds for **your current OS** into `dist/`:
-- Windows → `dist/DeskCat-win32-x64/DeskCat.exe`
-- macOS → `dist/DeskCat-darwin-<arch>/DeskCat.app`
-
-Double-click to run; the folder is self-contained and portable. (We use
-[`@electron/packager`](https://github.com/electron/packager), which needs no
-admin rights. A one-click Windows installer via `electron-builder` is possible
-but requires Developer Mode/admin to unpack its signing tools.)
-
-## ⚙️ Customize
-
-- **Animations** — `src/renderer/sprite-config.js` (`row`, `col`, `frames`, `fps` per clip)
-- **Sounds** — replace files in `assets/sounds/`; volume in `src/renderer/loop.js` (`makeBrowserAudio(0.7)`)
-- **Personality** — tuning constants in `src/renderer/mood-model.js`
-- **Ambient meow frequency** — the `Math.random() < 0.04` check in `src/renderer/loop.js`
-
-## 🧪 Tests
-
-```bash
-npm test
-```
-
-The pure-logic core (mood model, behavior state machine, animation timing,
-movement, audio cooldowns) is covered by Jest — 36 tests.
-
-## 🧠 How it works
-
-- **Main process** (`src/main/`): transparent always-on-top overlay window,
-  mouse click-through toggling, system tray, autostart, single-instance lock.
-- **Renderer** (`src/renderer/`): a tiny engine — `MoodModel` → `BehaviorController`
-  → `Mover` / `AnimationPlayer` / `AudioManager` → canvas, driven by a rAF loop.
-
-The full design spec and implementation plan live in `docs/superpowers/`.
-
-## 💻 Platform support
-
-- **Windows 10/11** — ✅ fully supported
-- **macOS** — ✅ supported (you may need to allow Screen/Accessibility access)
-- **Linux** — may work, but transparency & always-on-top depend on your
-  compositor (untested).
-
-## 🙏 Credits
-
-- **Code:** MIT (see [LICENSE](LICENSE)).
-- **Cat sprite:** "Cat Pack" by **[octopusinkus](https://octopusinkus.itch.io/cat-pack)**
-  — bundled in `bundled-assets/` for convenience; all rights belong to the artist.
-- **Sounds:** CC0 / royalty-free clips from Pixabay / Freesound.
-- Full asset attribution: [`bundled-assets/CREDITS.txt`](bundled-assets/CREDITS.txt).
-
-The MIT license applies to the **source code only**; bundled assets remain under
-their creators' terms.
-
-## 📄 License
-
-MIT — see [LICENSE](LICENSE).
 
 ---
 
-Contributions welcome! Open an issue or PR. 🐈‍⬛
+## ✨ 功能亮点
+
+- **双毛色切换 & 1×–3× 缩放**：菜单栏 🐾 或右键随时切换「黑白奶牛猫（默认）」与「原版黑猫」，拖动顶部滑条无级缩放，自动记住上次选择。
+- **程序化骨骼像素动画**：无贴图拼接，48 帧防滑步 V4 步态、自然眨眼与压耳、视线追踪鼠标/指尖、起停过渡与落地缓冲。
+- **指尖互动**：在鼻尖前停住会凑近闻手指、闭眼主动蹭手冒爱心；在前爪前停住会抬爪露出粉红肉垫击掌闪星。
+- **隔空拎猫**：捏住小猫全身或周围较小范围并上抬，即可隔空拎起；含阻尼单摆物理、四肢与尾巴延迟晃动、手部失联缓降及触地屈腿缓冲。
+- **分区抚摸（有真脾气）**：头顶、下巴、背部、尾巴各对应不同反应；8 秒内连续摸 3 次尾巴会直接生气走开。
+- **逗猫棒（鼠标 / 食指）**：伏低、扭屁股、起跳扑抓、抱蹬羽毛；连续扑空 3 次或累计追逐 15 秒未抓到会摇头冒怒气气泡并罢工走开。
+
+---
+
+## 🚀 快速开始（macOS）
+
+**环境要求**：macOS + Python 3.11+（推荐使用独立虚拟环境）
+
+```bash
+git clone https://github.com/FlyDaphnis/gestureCAT.git
+cd gestureCAT
+
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements-gesture.txt
+
+python -B gesturecat.py
+```
+
+- 如果按本地目录习惯将虚拟环境放在上一级 `../mediapipe-env`，也可以直接双击 [启动小猫.command](启动小猫.command) 启动。
+- 启动时摄像头默认关闭，小猫出现在主屏幕下方，顶部菜单栏会出现 **🐾** 图标。
+- 在菜单栏 **🐾** 或右键小猫中选择「开启手势（摄像头）」，按 macOS 提示允许终端/启动程序访问摄像头即可体验隔空手势。
+
+> 若未出现粉色食指圆点，请检查 **系统设置 → 隐私与安全性 → 摄像头** 权限，并确保手部在摄像头画面内。当前手势坐标映射主屏幕。
+
+---
+
+## 🎮 互动玩法说明
+
+### 1. 基础操作
+- **单击**：抚摸小猫（附带轻柔呼噜声，可在菜单静音）。
+- **左键拖动**：自由调整小猫在桌面上的位置。
+- **右键小猫 / 点击菜单栏 🐾**：调节大小（1×–3×）、切换「品种 / 毛色」、开关「自由走动」「隔空拎猫」「分区抚摸」「指尖互动」「逗猫棒」或触发「抬头张望」「低头探爪」「扑小球」「原地跃起」。
+
+### 2. 指尖互动
+先收起逗猫棒，等小猫坐稳。用鼠标悬停或开启摄像头后用食指移动粉色圆点（无需捏合）：
+
+| 动作 | 手指或鼠标放在哪里 | 小猫的反应 |
+|---|---|---|
+| 闻手指 | 鼻尖前的蓝圈内停约 0.36 秒 | 进度环合拢后，小猫凑近闻两下 |
+| 主动蹭手 | 闻完前保持手指不动，约 1.5 秒后开始 | 闭眼、低头，用脸颊蹭过指尖，尾巴卷起冒爱心 |
+| 指尖击掌 | 前爪前方的橘红圈内停约 0.36 秒 | 抬起前爪露出粉红肉垫，碰到指尖时闪星星 |
+
+<p align="center">
+  <img src="docs/gesturecat-greeting.gif" alt="指尖互动演示" width="560">
+</p>
+
+### 3. 隔空拎猫
+先收起逗猫棒，在小猫坐下、张望或普通行走时靠近小猫全身或周围较小范围会出现圆环：
+
+- **摄像头手势**：张开拇指与食指，将粉色圆点移到小猫全身或周围较小范围内，捏合约 **0.22 秒**并向上移动至少 **14 个逻辑点**即可提起；松开拇指放下。快速捏一下仍是对应部位的抚摸。
+- **鼠标操作**：按住 **⌥ Option** 并在小猫身上按下左键，等圆环闭合后向上拖动，松开左键落地。普通左键拖动仍用于移动桌宠位置。
+- **安全机制**：失去手部跟踪约 0.2 秒或关闭摄像头时会在当前位置缓降；落地后自动恢复原有互动状态。
+
+<p align="center">
+  <img src="docs/gesturecat-lift.gif" alt="隔空拎猫演示" width="560">
+</p>
+
+### 4. 分区抚摸
+鼠标无需按键、或摄像头用食指沿同一部位来回划动约 15–25 个逻辑点即可触发（勾选「显示抚摸区域」可查看彩色感应区）：
+
+| 颜色 | 部位 | 反应 |
+|---|---|---|
+| 粉色 | 头顶 | 闭眼低头，耳尖压低 |
+| 橙色 | 下巴 | 仰头轻蹭 |
+| 绿色 | 背部 | 拱背、竖尾 |
+| 紫色 | 尾巴 | 回头甩尾；约 8 秒内连摸 3 次会生气走开（摸其他部位清零） |
+
+<p align="center">
+  <img src="docs/gesturecat-touch.gif" alt="分区抚摸演示" width="560">
+</p>
+
+### 5. 逗猫棒（鼠标 / 食指）
+在菜单中勾选「逗猫棒（鼠标）」或开启摄像头后勾选「逗猫棒（食指）」，在小猫前方左右晃动羽毛：
+- 离得远时会跑近，离得近时会伏低、扭屁股并起跳扑抓；抓到后抱着羽毛蹬后腿，扑空会落地左右寻找。
+- 连续扑空 **3 次**，或累计追逐 **15 秒**未抓到时，小猫会摇头冒怒气气泡，气鼓鼓地走开并自动收起逗猫棒。
+
+<p align="center">
+  <img src="docs/gesturecat-wand.gif" alt="逗猫棒演示" width="420">
+  <img src="docs/gesturecat-angry.gif" alt="扑空生气走开演示" width="420">
+</p>
+
+---
+
+## 🧩 项目结构与测试
+
+| 模块 | 说明 |
+|---|---|
+| `gesturecat.py` | macOS AppKit 主窗口、悬浮面板、菜单栏与 30fps 主循环 |
+| `cat_model.py` / `cat_scale.py` | 猫咪状态机、漫步路径、视线追踪与 1×–3× 逻辑/屏幕坐标缩放 |
+| `cat_motion.py` / `cat_drawing.py` / `cat_coats.py` | 程序化关节骨骼动画、像素画布渲染与双毛色定义 |
+| `pet_gestures.py` | OpenCV + MediaPipe 后台手势识别线程（不接管系统鼠标） |
+| `cat_greeting.py` / `cat_lift.py` | 指尖互动状态机、隔空拎猫阻尼单摆与落地缓冲物理 |
+| `cat_touch.py` / `touch_drawing.py` | 分区抚摸识别与可视化调试浮层 |
+| `cat_wand.py` / `wand_drawing.py` | 逗猫棒交互逻辑、像素羽毛与漫画怒气气泡绘制 |
+
+运行全部单元测试（98 项）：
+
+```bash
+python -B -m unittest -v test_gesturecat test_gesture_controller test_cat_motion test_cat_wand test_cat_touch test_cat_lift test_cat_greeting test_cat_scale test_cat_coats
+```
+
+也可通过 `preview_*.py`（`coats` / `greeting` / `lift` / `motion` / `touch` / `wand`）在不开启摄像头的情况下用模拟轨迹重新生成 `docs/` 中的对比图与演示视频（需要 `ffmpeg`）。
+
+---
+
+## 📄 开源协议与素材鸣谢
+
+- **代码与程序化像素美术**：本项目所有 Python 源码与程序化绘制的像素猫咪美术采用 **[GNU General Public License v3.0 (GPL-3.0)](LICENSE)** 开源。欢迎个人免费体验、学习与二次开发；如分发修改版或打包版本，请遵循 GPL-3.0 协议保留署名并开源对应源码。
+- **第三方文件鸣谢**（详见 [assets/sounds/CREDITS.txt](assets/sounds/CREDITS.txt)）：
+  - `assets/sounds/purr.mp3`：CC0 / 免版税猫咪呼噜音效，来源于 Pixabay / Freesound。
+  - `gesture_recognizer.task`：Google MediaPipe 预训练手势识别模型，遵循 Apache License 2.0。

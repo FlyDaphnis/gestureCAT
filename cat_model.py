@@ -1,4 +1,4 @@
-"""DeskCat animation and hit testing, in macOS screen points."""
+"""GestureCat animation and hit testing, in macOS screen points."""
 import math
 import random
 from dataclasses import dataclass, field

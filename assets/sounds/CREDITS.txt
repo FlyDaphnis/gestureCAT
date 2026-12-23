@@ -1,0 +1,16 @@
+GestureCat — Third-Party Asset & Model Credits
+===============================================
+
+All Python source code and procedural pixel cat artwork in GestureCat are
+original works licensed under the GNU General Public License v3.0 (see LICENSE).
+
+The following bundled third-party files remain under their respective licenses:
+
+1. assets/sounds/purr.mp3
+   - Cat purring sound effect (CC0 / royalty-free), sourced from Pixabay / Freesound.
+   - See https://pixabay.com/sound-effects/search/cat/ and https://freesound.org
+
+2. gesture_recognizer.task
+   - Pre-trained MediaPipe Hand Gesture Recognizer model by Google.
+   - Licensed under the Apache License 2.0.
+   - See https://ai.google.dev/edge/mediapipe/solutions/vision/gesture_recognizer

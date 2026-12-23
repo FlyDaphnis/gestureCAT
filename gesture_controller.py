@@ -1,7 +1,7 @@
-"""MediaPipe -> mouse controller for DeskCat.
+"""Optional legacy MediaPipe -> mouse controller.
 
-Run this file while DeskCat is open. Move the index finger to move the
-pointer; pinch thumb and index finger to click the pet.
+Run this file standalone if you want index-finger system mouse control.
+The main GestureCat app (gesturecat.py) does not move the system cursor.
 """
 
 import math
