@@ -1,5 +1,6 @@
 const { Tray, Menu, app } = require('electron');
 const path = require('path');
+const { canAutostart } = require('./autostart');
 
 // getState() -> { muted, autostart }; setState(patch) persists changes.
 function createTray(win, getState, setState) {
@@ -12,7 +13,7 @@ function createTray(win, getState, setState) {
       { label: '🧶 Play', click: () => win.webContents.send('cat:action', 'play') },
       { type: 'separator' },
       { label: muted ? '🔈 Unmute' : '🔇 Mute', click: () => { const m = !muted; setState({ muted: m }); win.webContents.send('cat:mute', m); rebuild(); } },
-      { label: 'Start with Windows', type: 'checkbox', checked: getState().autostart, click: (item) => setState({ autostart: item.checked }) },
+      { label: 'Start at login', visible: canAutostart, type: 'checkbox', checked: getState().autostart, click: (item) => setState({ autostart: item.checked }) },
       { type: 'separator' },
       { label: 'Quit', click: () => app.quit() },
     ]));
